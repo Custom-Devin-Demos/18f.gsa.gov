@@ -30,15 +30,17 @@
   and looks quite bad.
 {% endcomment %}
 
+{% assign meta_description = description | default: excerpt | default: lead %}
+
 <title>{{ page_title }}</title>
 <meta property="og:title" content="{{ page_title }}" />
-<meta name="description" content="{{ description | escape }}" />
-<meta property="og:description" content="{{ description | escape }}" />
+<meta name="description" content="{{ meta_description | escape }}" />
+<meta property="og:description" content="{{ meta_description | escape }}" />
 
 <meta name="twitter:card" content="summary" />
 <meta name="twitter:site" content="@{{ site.twitter }}" />
 <meta name="twitter:title" content="{{ title }}" />
-<meta name="twitter:description" content="{{ description | escape }}" />
+<meta name="twitter:description" content="{{ meta_description | escape }}" />
 
 <meta property="og:type" content="article" />
 <link rel="canonical" href="{{ page.url }}" />
